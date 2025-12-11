@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Pomodoro Timer</title>
+		<link rel="stylesheet" href="style.css" />
+	</head>
+	<body>
+		<main class="container">
+			<h1 class="sr-only">Pomodoro Timer</h1>
+
+			<div class="timer-card">
+				<div class="timer-wrap">
+					<!-- Progress ring (animated via JS by adjusting stroke-dashoffset) -->
+					<svg class="progress-ring" width="220" height="220" viewBox="0 0 220 220" aria-hidden="true">
+						<defs>
+							<linearGradient id="g1" x1="0%" x2="100%">
+								<stop offset="0%" stop-color="#7af6ff" stop-opacity="0.95" />
+								<stop offset="50%" stop-color="#6b8cff" stop-opacity="0.95" />
+								<stop offset="100%" stop-color="#c77bff" stop-opacity="0.95" />
+							</linearGradient>
+						</defs>
+						<circle class="ring-bg" cx="110" cy="110" r="98" fill="none" stroke-width="10" />
+						<circle id="progressCircle" class="ring" cx="110" cy="110" r="98" fill="none" stroke-width="10" stroke-linecap="round" stroke="url(#g1)" />
+					</svg>
+					<div id="display" class="time">25:00</div>
+				</div>
+
+				  <div class="controls">
+				  <button id="startBtn" class="btn primary" aria-pressed="false" aria-label="Start Pomodoro">Start</button>
+					  <button id="pauseBtn" class="btn" aria-label="Pause Pomodoro">Pause</button>
+					  <button id="resetBtn" class="btn" aria-label="Reset Pomodoro">Reset</button>
+				</div>
+
+				<div class="sounds">
+					<button class="btn sound" data-sound="rain">🌧️ Rain</button>
+					<button class="btn sound" data-sound="fire">🔥 Fire</button>
+					<button class="btn sound" data-sound="white">⚪ White Noise</button>
+				</div>
+			</div>
+		</main>
+
+		<script src="script.js"></script>
+	</body>
+</html>
+
